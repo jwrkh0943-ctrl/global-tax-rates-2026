@@ -2,11 +2,12 @@
 
 A machine-readable snapshot of the 2026 / 2027 tax, payroll and compliance constants behind [rulecalc.io](https://rulecalc.io) — 100 free, sign-up-free calculators for freelancers, sellers and small businesses in 30+ jurisdictions.
 
-Every value in this repository is the value the live calculator uses. Each entry names the authority it follows and links the page that implements it, so a number can be traced and challenged rather than trusted.
+The same dataset, with a browsable table, citation block and free vs paid comparison, is published at **https://rulecalc.io/data/** (v2.0.0, 31 jurisdictions). Every value in this repository is the value the live calculator uses. Each entry names the authority it follows and links the page that implements it, so a number can be traced and challenged rather than trusted.
 
 ```
-rules-2026.json        # 33 rule objects, one per rule change or rate set
-rules.schema.json      # JSON Schema (draft 2020-12) for the file above
+rules-2026.json        # 37 rule objects, one per rule change or rate set
+rules-2026.csv         # the same rows for spreadsheets (key_figure included)
+rules.schema.json      # JSON Schema (draft 2020-12) for the JSON file
 ```
 
 ## Why this exists
@@ -15,7 +16,7 @@ Most tax data online is either a paywalled table, a PDF that changes every Janua
 
 The dataset is deliberately narrow. It covers the rules that change the answer to "how much do I actually keep?" — contribution rates, thresholds, effective dates — not every bracket in every tax code.
 
-## What's inside (33 entries)
+## What's inside (37 entries)
 
 | Country / scope | Rule | Effective |
 |---|---|---|
@@ -27,8 +28,10 @@ The dataset is deliberately narrow. It covers the rules that change the answer t
 | GB | Making Tax Digital for Income Tax: £50k / £30k / £20k start dates | 2026-04-06 |
 | GB | 2026/27 dividend tax (10.75/35.75/39.35%) and CGT (18/24%) | 2026-04-06 |
 | JP | 10.21% withholding on freelance fees (20.42% above ¥1,000,000) | 2026-01-01 |
+| JP | Furusato nozei cap: levy × 20% ÷ (90% − rate × 1.021) + ¥2,000, pay by 31 Dec | 2026-01-01 |
 | DE | §19 UStG Kleinunternehmer limits: €25,000 / €100,000 | 2025-01-01 |
 | DE | Minijob €603, Übergangsbereich to €2,000, employer 31.17% / 14.62% | 2026-01-01 |
+| DE | Elterngeld 65–67%, €300–1,800 a month, €175,000 income limit (births from 1 Apr 2025) | 2025-04-01 |
 | FR | URSSAF micro-entrepreneur rates 12.3 / 21.2 / 23.2 / 25.6% | 2026-01-01 |
 | IT | Regime forfettario: €100,000 tax / €85,000 VAT / €115,000 exit | 2027-01-01 |
 | RO | Micro-enterprise 1% (3% abolished), ceiling €100,000 | 2026-01-01 |
@@ -52,6 +55,14 @@ The dataset is deliberately narrow. It covers the rules that change the answer t
 | ID | Shopee order processing fee Rp1,250, UMKM final 0.5% | 2026-12-01 |
 | Global | Etsy fee stack: 6.5% + 3% + $0.25 + $0.20 listing + offsite ads | 2026-01-01 |
 | CA | FHSA $8,000 / $40,000, HBP $60,000, 2026 RRSP $33,810 | 2026-01-01 |
+| CH | Quellensteuer vs NOV: 26 cantons, NOV application by 31 Mar 2027 | 2026-01-01 |
+| KR | Year-end settlement: card 15% / cash 30% / transit 40% above 25%, rent cap ₩10m | 2026-01-01 |
+
+## Changes in 2.0.0
+
+- Four new entries: Switzerland (26 cantons, NOV), Japan furusato nozei, German Elterngeld 2026 and the Korean year-end settlement.
+- Every entry gains `countryName`, `keyFigure` (a citation-ready sentence), `sourceUrl` (the authority's own page) and `checkedOn`.
+- `rules-2026.csv` added.
 
 ## Format
 
